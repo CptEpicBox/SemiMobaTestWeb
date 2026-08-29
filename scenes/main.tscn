@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://main_scene"]
+[gd_scene load_steps=6 format=3 uid="uid://main_scene"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(1300, 750)
@@ -16,14 +16,21 @@ layer = 1
 script = ExtResource("2_map")
 
 [node name="Ground" type="ColorRect" parent="GroundLayer"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 2600.0
+offset_bottom = 1500.0
+color = Color(0.15, 0.15, 0.15)
 
 [node name="LanePath" type="Line2D" parent="GroundLayer"]
 width = 120.0
 default_color = Color(0.075, 0.173, 0.2)
+points = PackedVector2Array(0, 750, 2600, 750)
 
 [node name="River" type="Line2D" parent="GroundLayer"]
 width = 140.0
 default_color = Color(0.051, 0.153, 0.2)
+points = PackedVector2Array(1300, 0, 1300, 1500)
 
 [node name="Rocks" type="Node2D" parent="GroundLayer"]
 
@@ -48,68 +55,57 @@ script = ExtResource("3_ui")
 
 [node name="CommandCard" type="Panel" parent="UILayer"]
 offset_left = 20.0
-offset_top = 620.0
+offset_top = 600.0
 offset_right = 340.0
-offset_bottom = 720.0
+offset_bottom = 730.0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UILayer/CommandCard"]
-anchors_preset = 3
+[node name="MarginContainer" type="MarginContainer" parent="UILayer/CommandCard"]
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 offset_left = 10.0
 offset_top = 10.0
-offset_right = 310.0
-offset_bottom = 90.0
+offset_right = -10.0
+offset_bottom = -10.0
 
-[node name="UnitName" type="Label" parent="UILayer/CommandCard/VBoxContainer"]
-layout_mode = 1
+[node name="VBoxContainer" type="VBoxContainer" parent="UILayer/CommandCard/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="UnitName" type="Label" parent="UILayer/CommandCard/MarginContainer/VBoxContainer"]
+layout_mode = 2
 text = "Unit Name"
 
-[node name="HealthBar" type="ProgressBar" parent="UILayer/CommandCard/VBoxContainer"]
+[node name="HealthBar" type="ProgressBar" parent="UILayer/CommandCard/MarginContainer/VBoxContainer"]
 custom_minimum_size = Vector2(280, 20)
-layout_mode = 1
+layout_mode = 2
 max_value = 100.0
 show_percentage = false
 
-[node name="Label" type="Label" parent="UILayer/CommandCard/VBoxContainer/HealthBar"]
-layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 280.0
-offset_bottom = 20.0
-text = "HP"
-
-[node name="ManaBar" type="ProgressBar" parent="UILayer/CommandCard/VBoxContainer"]
+[node name="ManaBar" type="ProgressBar" parent="UILayer/CommandCard/MarginContainer/VBoxContainer"]
 custom_minimum_size = Vector2(280, 20)
-layout_mode = 1
+layout_mode = 2
 max_value = 100.0
 value = 50.0
 show_percentage = false
 
-[node name="Label" type="Label" parent="UILayer/CommandCard/VBoxContainer/ManaBar"]
-layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 280.0
-offset_bottom = 20.0
-text = "Mana"
-
-[node name="DamageLabel" type="Label" parent="UILayer/CommandCard/VBoxContainer"]
-layout_mode = 1
+[node name="DamageLabel" type="Label" parent="UILayer/CommandCard/MarginContainer/VBoxContainer"]
+layout_mode = 2
 text = "Damage: 0"
 
-[node name="AttackSpeedLabel" type="Label" parent="UILayer/CommandCard/VBoxContainer"]
-layout_mode = 1
+[node name="AttackSpeedLabel" type="Label" parent="UILayer/CommandCard/MarginContainer/VBoxContainer"]
+layout_mode = 2
 text = "Attack Speed: 0.0"
 
-[node name="MoveSpeedLabel" type="Label" parent="UILayer/CommandCard/VBoxContainer"]
-layout_mode = 1
+[node name="MoveSpeedLabel" type="Label" parent="UILayer/CommandCard/MarginContainer/VBoxContainer"]
+layout_mode = 2
 text = "Move Speed: 0"
 
-[node name="LevelLabel" type="Label" parent="UILayer/CommandCard/VBoxContainer"]
-layout_mode = 1
+[node name="LevelLabel" type="Label" parent="UILayer/CommandCard/MarginContainer/VBoxContainer"]
+layout_mode = 2
 text = "Level: 1"
 
 [node name="GameManager" type="Node" parent="."]

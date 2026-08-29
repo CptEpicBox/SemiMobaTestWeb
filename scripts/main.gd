@@ -66,7 +66,7 @@ func handle_left_click() -> void:
 	# Check if clicking on a unit
 	for unit in get_tree().get_nodes_in_group("units"):
 		var u: Unit = unit as Unit
-		if u and u.is_alive and u.team == Unit.Team.ALLY:
+		if u and u.is_alive and u.team == Team.ALLY:
 			if click_pos.distance_to(u.global_position) <= u.size + 10:
 				select_unit(u)
 				return
@@ -83,7 +83,7 @@ func handle_right_click() -> void:
 	# Check if clicking on enemy unit
 	for unit in get_tree().get_nodes_in_group("units"):
 		var u: Unit = unit as Unit
-		if u and u.is_alive and u.team == Unit.Team.ENEMY:
+		if u and u.is_alive and u.team == Team.ENEMY:
 			if click_pos.distance_to(u.global_position) <= u.size + 10:
 				selected_unit.target = u
 				create_move_marker(click_pos)
@@ -111,8 +111,8 @@ func update_mouse_position() -> void:
 func spawn_units() -> void:
 	# Player hero
 	var player = preload("res://scenes/unit.tscn").instantiate()
-	player.unit_kind = Unit.UnitKind.HERO
-	player.team = Unit.Team.ALLY
+	player.unit_kind = UnitKind.HERO
+	player.team = Team.ALLY
 	player.unit_name = "SENNA"
 	player.color = Color.CYAN
 	player.max_hp = 620
@@ -131,8 +131,8 @@ func spawn_units() -> void:
 	
 	# Enemy hero
 	var enemy = preload("res://scenes/unit.tscn").instantiate()
-	enemy.unit_kind = Unit.UnitKind.HERO
-	enemy.team = Unit.Team.ENEMY
+	enemy.unit_kind = UnitKind.HERO
+	enemy.team = Team.ENEMY
 	enemy.unit_name = "VEX"
 	enemy.color = Color.RED
 	enemy.max_hp = 595
@@ -147,8 +147,8 @@ func spawn_units() -> void:
 	
 	# Ally tower
 	var ally_tower = preload("res://scenes/unit.tscn").instantiate()
-	ally_tower.unit_kind = Unit.UnitKind.TOWER
-	ally_tower.team = Unit.Team.ALLY
+	ally_tower.unit_kind = UnitKind.TOWER
+	ally_tower.team = Team.ALLY
 	ally_tower.unit_name = "Bastion"
 	ally_tower.color = Color.DODGER_BLUE
 	ally_tower.max_hp = 2300
@@ -162,8 +162,8 @@ func spawn_units() -> void:
 	
 	# Enemy tower
 	var enemy_tower = preload("res://scenes/unit.tscn").instantiate()
-	enemy_tower.unit_kind = Unit.UnitKind.TOWER
-	enemy_tower.team = Unit.Team.ENEMY
+	enemy_tower.unit_kind = UnitKind.TOWER
+	enemy_tower.team = Team.ENEMY
 	enemy_tower.unit_name = "Spire"
 	enemy_tower.color = Color.ORANGE_RED
 	enemy_tower.max_hp = 2300
@@ -177,8 +177,8 @@ func spawn_units() -> void:
 	
 	# Ally nexus
 	var ally_nexus = preload("res://scenes/unit.tscn").instantiate()
-	ally_nexus.unit_kind = Unit.UnitKind.NEXUS
-	ally_nexus.team = Unit.Team.ALLY
+	ally_nexus.unit_kind = UnitKind.NEXUS
+	ally_nexus.team = Team.ALLY
 	ally_nexus.unit_name = "Heart of Dawn"
 	ally_nexus.color = Color.AQUAMARINE
 	ally_nexus.max_hp = 4000
@@ -189,8 +189,8 @@ func spawn_units() -> void:
 	
 	# Enemy nexus
 	var enemy_nexus = preload("res://scenes/unit.tscn").instantiate()
-	enemy_nexus.unit_kind = Unit.UnitKind.NEXUS
-	enemy_nexus.team = Unit.Team.ENEMY
+	enemy_nexus.unit_kind = UnitKind.NEXUS
+	enemy_nexus.team = Team.ENEMY
 	enemy_nexus.unit_name = "Heart of Dusk"
 	enemy_nexus.color = Color.CRIMSON
 	enemy_nexus.max_hp = 4000
@@ -218,8 +218,8 @@ func spawn_creep_wave() -> void:
 	# Ally creeps
 	for i in range(3):
 		var creep = preload("res://scenes/unit.tscn").instantiate()
-		creep.unit_kind = Unit.UnitKind.CREEP
-		creep.team = Unit.Team.ALLY
+		creep.unit_kind = UnitKind.CREEP
+		creep.team = Team.ALLY
 		creep.unit_name = "Minion"
 		creep.color = Color.LIGHT_GREEN
 		creep.max_hp = 200
@@ -234,8 +234,8 @@ func spawn_creep_wave() -> void:
 	# Enemy creeps
 	for i in range(3):
 		var creep = preload("res://scenes/unit.tscn").instantiate()
-		creep.unit_kind = Unit.UnitKind.CREEP
-		creep.team = Unit.Team.ENEMY
+		creep.unit_kind = UnitKind.CREEP
+		creep.team = Team.ENEMY
 		creep.unit_name = "Minion"
 		creep.color = Color.SALMON
 		creep.max_hp = 200

@@ -28,16 +28,16 @@ func get_enemy_spawn_point() -> Vector2:
 
 func spawn_death_particles(pos: Vector2, color: Color, kind: Unit.UnitKind) -> void:
 	var count = 16
-	if kind == Unit.UnitKind.TOWER:
+	if kind == UnitKind.TOWER:
 		count = 34
-	elif kind == Unit.UnitKind.NEXUS:
+	elif kind == UnitKind.NEXUS:
 		count = 60
 	
 	for i in range(count):
 		var particle = particle_scene.instantiate()
 		particle.global_position = pos
 		particle.color = color if i % 3 != 0 else Color.GOLD
-		particle.speed = randf_range(100, 300) if kind == Unit.UnitKind.CREEP else randf_range(150, 400)
+		particle.speed = randf_range(100, 300) if kind == UnitKind.CREEP else randf_range(150, 400)
 		var main = get_tree().current_scene
 		if main and main.has_node("EffectLayer"):
 			main.get_node("EffectLayer").add_child(particle)
@@ -74,7 +74,7 @@ func end_game(winning_team: Unit.Team) -> void:
 	if game_ended:
 		return
 	game_ended = true
-	result = "victory" if winning_team == Unit.Team.ALLY else "defeat"
+	result = "victory" if winning_team == Team.ALLY else "defeat"
 	print("Game Over: ", result)
 
 func add_gold(amount: int) -> void:
