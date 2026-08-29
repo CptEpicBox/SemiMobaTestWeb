@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3 uid="uid://float_text"]
+
+[ext_resource type="Script" path="res://scripts/float_text.gd" id="1_float"]
+
+[node name="FloatText" type="Node2D"]
+script = ExtResource("1_float")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 2
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -10.0
+offset_right = 20.0
+offset_bottom = 10.0
+text = "Text"
+horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
