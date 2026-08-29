@@ -1,5 +1,48 @@
+```
+# Godot-specific ignores
+*.import
+*.remap
+export_presets.cfg
+.autoload_register
+.editor/
+
+# Build artifacts
+*.exe
+*.dll
+*.so
+*.dylib
+*.app
+*.apk
+*.aab
+*.zip
+*.tar
+*.gz
+*.bz2
+*.xz
+
+# Dependencies
 node_modules/
-.next/
-dist/
-build/
+vendor/
+libs/
+
+# Logs and temp files
 *.log
+*.tmp
+*.temp
+*.bak
+
+# Environment
+.env
+.env.local
+*.env.*
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+```
