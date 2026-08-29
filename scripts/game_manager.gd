@@ -26,7 +26,7 @@ func get_ally_spawn_point() -> Vector2:
 func get_enemy_spawn_point() -> Vector2:
 	return ENEMY_SPAWN + Vector2(randf_range(-60, 60), randf_range(-60, 60))
 
-func spawn_death_particles(pos: Vector2, color: Color, kind: Unit.UnitKind) -> void:
+func spawn_death_particles(pos: Vector2, color: Color, kind: UnitKind) -> void:
 	var count = 16
 	if kind == UnitKind.TOWER:
 		count = 34
@@ -70,7 +70,7 @@ func add_float_text(pos: Vector2, text: String, col: Color, font_size: int = 14)
 	else:
 		get_tree().current_scene.add_child(ft)
 
-func end_game(winning_team: Unit.Team) -> void:
+func end_game(winning_team: Team) -> void:
 	if game_ended:
 		return
 	game_ended = true

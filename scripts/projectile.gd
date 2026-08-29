@@ -3,7 +3,7 @@ class_name Projectile
 
 var target: Unit = null
 var damage: float = 10.0
-var projectile_team: Unit.Team = Unit.Team.ALLY
+var projectile_team: Team = Team.ALLY
 var speed: float = 900.0
 var color: Color = Color.WHITE
 
@@ -12,7 +12,7 @@ var color: Color = Color.WHITE
 func _ready() -> void:
 	set_process(true)
 
-func setup(target_unit: Unit, dmg: float, team: Unit.Team, col: Color) -> void:
+func setup(target_unit: Unit, dmg: float, team: Team, col: Color) -> void:
 	target = target_unit
 	damage = dmg
 	projectile_team = team
