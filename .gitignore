@@ -1,16 +1,37 @@
 ```
-# Godot-specific ignores
+# Build artifacts
 *.import
 *.remap
-.project
-.user
-.scons_cache/
-.cache/
-.vs/
-.vscode/
-*.tmp
-*.backup
+export_presets.cfg
 
-# Dependencies and builds
-res://.godot/
+# Dependencies
+addons/
+*.pck
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
+*.env.*
+
+# Coverage and testing
+coverage/
+htmlcov/
+.coverage
+
+# OS generated files
+.DS_Store
+Thumbs.db
 ```
